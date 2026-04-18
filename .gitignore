@@ -1,0 +1,81 @@
+# Build results
+
+bin/
+obj/
+
+# Visual Studio Code settings
+
+.vscode/
+
+# User-specific files
+
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+
+*.log
+
+# OS files
+
+.DS_Store
+Thumbs.db
+
+# Rider / JetBrains
+
+.idea/
+
+# VS Code workspace storage
+
+.history/
+
+# NuGet packages (optional)
+
+*.nupkg
+*.snupkg
+
+# Dependency directories
+
+node_modules/
+
+# Publish output
+
+publish/
+
+# Environment files
+
+.env
+
+# Coverage reports
+
+coverage/
+*.coverage
+*.coveragexml
+
+# Test results
+
+TestResults/
+
+# Resharper
+
+_ReSharper*/
+*.DotSettings.user
+
+# Backup & temp files
+
+*.bak
+*.tmp
+*.swp
+*~
+
+# Azure / deployment
+
+*.Publish.xml
+*.azurePubxml
+
+# SQL Server files
+
+*.mdf
+*.ldf

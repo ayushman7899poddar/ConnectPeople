@@ -1,0 +1,41 @@
+using ConnectPeople.Entity;
+using Microsoft.EntityFrameworkCore;
+
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+
+namespace ConnectPeople.Data.Configurations
+{
+    public class UserConfiguration : IEntityTypeConfiguration<User>
+    {
+        public void Configure(EntityTypeBuilder<User> builder)
+        {
+            // table name
+            builder.ToTable("users");
+
+            // primary key
+            builder.HasKey( u=> u.Id);
+
+            builder.Property(u => u.Id)
+                .HasColumnName("id")
+                .ValueGeneratedOnAdd();
+
+            builder.Property(u => u.Name)
+                .HasColumnName("name")
+                .HasMaxLength(100)
+                .IsRequired(true);
+            
+            builder.Property(u => u.Email)
+                .HasColumnName("email")
+                .HasMaxLength(100)
+                .IsRequired(true);
+
+            builder.Property(u => u.Phone)
+                    .HasColumnName("phone")
+                    .HasMaxLength(15)
+                    .IsRequired(false);
+            
+
+        }
+    }
+}
