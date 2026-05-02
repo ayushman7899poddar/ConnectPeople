@@ -2,6 +2,7 @@ using ConnectPeople.Dto;
 using ConnectPeople.Entity;
 using ConnectPeople.IRepository;
 using ConnectPeople.IService;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ConnectPeople.Services
@@ -46,6 +47,54 @@ namespace ConnectPeople.Services
               Email = user.Email,
               Phone = user.Phone  
             };
+        }
+
+        public async Task<User?> GetUserProfile(int id)
+        {
+            try
+            {
+                var existedUser = await _authRepo.GetUserByIdAsync(id);
+
+                return existedUser;
+            }
+            catch(Exception ex)
+            {
+                throw new InvalidOperationException("Error throw While Fetch User Profile",ex);
+            }
+        }
+
+        public async Task<User> UpdateUserProfileDataById(int id, UpdateUserProfileDto dto)
+        {
+            try
+            {
+                var response = await _authRepo.UpdateUserProfileDataByIdAsync(id, dto);
+
+                return response;
+            }
+            catch(Exception ex)
+            {
+                throw new InvalidOperationException("Error occur while Update User Profile By Id",ex);
+            }
+        }
+
+        public async Task<User> DeleteUserById(int id)
+        {
+            try
+            {
+                var userData = await _authRepo.GetUserByIdAsync(id);
+
+                if(userData == null)
+                {
+                    return null;
+                }
+
+                var response = await _authRepo.DeleteUserByIdAsync(userData);
+                return  response;
+            }
+            catch(Exception ex)
+            {
+                throw new InvalidOperationException("Error throw while Delete User By Id",ex);
+            }
         }
     }
 }
