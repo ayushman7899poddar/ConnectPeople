@@ -6,5 +6,8 @@ namespace ConnectPeople.IRepository
     public interface IAuthRepository
     {
         Task<User> RegisterUserAsync(User registerData);
+        Task<User> GetUserByIdAsync(int id);
+        Task<User> UpdateUserProfileDataByIdAsync(int id, UpdateUserProfileDto dto);
+        Task<User> DeleteUserByIdAsync(User userData);
     }
 }

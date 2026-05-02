@@ -34,6 +34,9 @@ namespace ConnectPeople.Data.Configurations
                     .HasColumnName("phone")
                     .HasMaxLength(15)
                     .IsRequired(false);
+
+            builder.Property(u => u.IsDeleted)
+                    .HasColumnName("is_deleted");
             
 
         }
