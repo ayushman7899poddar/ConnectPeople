@@ -20,12 +20,11 @@ namespace ConnectPeople.Repository
             try
             {
                 await _dbContext.users.AddAsync(registerData);
-                 await _dbContext.SaveChangesAsync();
-                 return registerData;
+                await _dbContext.SaveChangesAsync();
+                return registerData;
             }
             catch (Exception ex)
             {
-                
                 throw new Exception("Database Error " + ex.Message);
             }
         }
@@ -34,12 +33,12 @@ namespace ConnectPeople.Repository
         {
             try
             {
-                var data = await _dbContext.users.FirstOrDefaultAsync(u => u.Id == id && u.IsDeleted==false);
+                var data = await _dbContext.users.FirstOrDefaultAsync(u => u.Id == id && u.IsDeleted == false);
                 return data;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                throw new ApplicationException("Error while Fetching User data from database",ex);
+                throw new ApplicationException("Error while Fetching User data from database", ex);
             }
         }
 
@@ -49,7 +48,7 @@ namespace ConnectPeople.Repository
             {
                 var user = await _dbContext.users.FindAsync(id);
 
-                if(user == null)
+                if (user == null)
                 {
                     return null;
                 }
@@ -63,9 +62,9 @@ namespace ConnectPeople.Repository
 
                 return user;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                throw new ApplicationException("Error Fetching While Update User Data in database",ex);
+                throw new ApplicationException("Error Fetching While Update User Data in database", ex);
             }
         }
 
@@ -74,15 +73,41 @@ namespace ConnectPeople.Repository
             try
             {
                 userData.IsDeleted = true;
-                 _dbContext.users.Update(userData);
+                _dbContext.users.Update(userData);
                 await _dbContext.SaveChangesAsync();
 
                 return userData;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                throw new ApplicationException("Error Fetch While Delete User Data From Database",ex);
+                throw new ApplicationException("Error Fetch While Delete User Data From Database", ex);
             }
         }
-     }
+
+        public async Task<User?> GetUserByEmailAsync(string email)
+        {
+            try
+            {
+                return await _dbContext.users
+                            .FirstOrDefaultAsync(x => x.Email == email && (x.IsDeleted == false || x.IsDeleted == null));
+            }
+            catch (Exception ex)
+            {
+                throw new ApplicationException("Error Fetch While Fetch User By Email From Database");
+            }
+        }
+
+        public async Task UpdateUserAsync(User user)
+        {
+            _dbContext.users.Update(user);
+            await _dbContext.SaveChangesAsync();
+        }
+
+        public async Task<User?> GetUserByRefreshTokenAsync(string refreshToken)
+        {
+            return await _dbContext.users.FirstOrDefaultAsync(
+                u=> u.RefreshToken == refreshToken && (u.IsDeleted == false || u.IsDeleted==null)
+            );
+        }
+    }
 }

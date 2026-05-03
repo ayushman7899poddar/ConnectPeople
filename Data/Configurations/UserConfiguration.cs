@@ -38,6 +38,18 @@ namespace ConnectPeople.Data.Configurations
             builder.Property(u => u.IsDeleted)
                     .HasColumnName("is_deleted");
             
+            builder.Property(u => u.PasswordHash)
+                    .HasColumnName("password_hash");
+                
+            builder.Property(u => u.CreatedAt)
+                    .HasColumnName("created_at")
+                    .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+            builder.Property(u => u.RefreshToken)
+                    .HasColumnName("refresh_token");
+
+            builder.Property(u => u.RefreshTokenExpiry)
+                    .HasColumnName("refresh_token_expiry");
 
         }
     }

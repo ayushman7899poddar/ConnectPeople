@@ -9,5 +9,8 @@ namespace ConnectPeople.IService
         Task<User?> GetUserProfile(int id);
         Task<User?> UpdateUserProfileDataById(int id, UpdateUserProfileDto dto);
         Task<User> DeleteUserById (int id);
+        Task<AuthResponseDto> LoginUser(LoginDto dto);
+        Task<AuthResponseDto> RefreshTokenAsync(string refreshToken);
+        Task<bool> LogoutUser(string refreshToken);
     }
 }
