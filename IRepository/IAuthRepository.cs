@@ -9,5 +9,8 @@ namespace ConnectPeople.IRepository
         Task<User> GetUserByIdAsync(int id);
         Task<User> UpdateUserProfileDataByIdAsync(int id, UpdateUserProfileDto dto);
         Task<User> DeleteUserByIdAsync(User userData);
+        Task<User?> GetUserByEmailAsync(string email);
+        Task UpdateUserAsync(User user);
+        Task<User?> GetUserByRefreshTokenAsync(string refreshToken);
     }
 }

@@ -8,6 +8,10 @@ namespace ConnectPeople.Entity
         public string? Name {get; set;}
         public string? Phone {get; set;}
         public string? Email {get; set;}
-                public bool? IsDeleted {get; set;}
+        public bool? IsDeleted {get; set;}
+        public string? PasswordHash {get; set;}
+        public DateTime CreatedAt {get; set;}
+        public string? RefreshToken {get; set;}
+        public DateTime? RefreshTokenExpiry {get; set;}
     }
 }

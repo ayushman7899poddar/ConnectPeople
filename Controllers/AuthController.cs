@@ -39,26 +39,54 @@ namespace ConnectPeople.Controllers
             }
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetUserProfile(int id)
+        [HttpPost("login")]
+        public async  Task<IActionResult> LoginUser(LoginDto dto)
         {
             try
             {
-                var result = await _authService.GetUserProfile(id);
+                var result = await _authService.LoginUser(dto);
 
                 if(result == null)
                 {
-                    return NotFound("User is not found with this id");
+                    return Unauthorized("Invalid Credentials");
                 }
 
                 return Ok(new
                 {
                    success = true,
                    data = result,
-                   message = "User Profile is Successfully Fetch" 
+                   message = "User is Successfully Login" 
                 });
             }
             catch(Exception ex)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = ex.ToString()
+                });
+            }
+        }
+
+        [HttpPost("refresh-token")]
+        public async Task<IActionResult> RefreshTokenAsync(RefreshTokenRequestDto dto)
+        {
+            try
+            {
+                var result = await _authService.RefreshTokenAsync(dto.RefreshToken);
+
+                if(result == null)
+                {
+                    return Unauthorized("Invalid Refresh Token");
+                }
+
+                return Ok(new
+                {
+                    success = true,
+                    data = result 
+                });
+            }
+            catch (Exception ex)
             {
                 return BadRequest(new
                 {
@@ -68,45 +96,26 @@ namespace ConnectPeople.Controllers
             }
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateUserProfileById(int id, UpdateUserProfileDto dto)
+        [HttpPost("logout")]
+        public async Task<IActionResult> LogoutUsers(RefreshTokenRequestDto dto)
         {
             try
             {
-                var result = await _authService.UpdateUserProfileDataById(id, dto);
-
+                var result = await _authService.LogoutUser(dto.RefreshToken);
+    
+                if(result == null)
+                {
+                    return BadRequest("Invalid Token");
+                }
+    
                 return Ok(new
                 {
                    success = true,
                    data = result,
-                   message = "User Profile is Successfully Updated By Id" 
+                   message = "User is Successfully Logout" 
                 });
             }
-            catch(Exception ex)
-            {
-                return BadRequest(new
-                {
-                   success = false,
-                   message = ex.Message 
-                });
-            }
-        }
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteUserById(int id)
-        {
-            try
-            {
-                var result = await _authService.DeleteUserById(id);
-
-                return Ok(new
-                {
-                   success = true,
-                   data =result,
-                   message = "User is Successfully Deleted" 
-                });
-            }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return BadRequest(new
                 {
