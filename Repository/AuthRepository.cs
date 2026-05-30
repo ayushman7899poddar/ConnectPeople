@@ -109,5 +109,30 @@ namespace ConnectPeople.Repository
                 u=> u.RefreshToken == refreshToken && (u.IsDeleted == false || u.IsDeleted==null)
             );
         }
+
+         public async Task<bool> FindUserEmailAsync(string email)
+        {
+            try
+            {
+                return await _dbContext.users.AnyAsync(x => x.Email == email);
+            }
+            catch(Exception ex)
+            {
+                throw new ApplicationException("error throw while user email is find from database",ex);
+            }
+        }
+
+        public async Task<bool> FindUserNumber(string number)
+        {
+            try
+            {
+                return await _dbContext.users.AnyAsync(x => x.Phone == number);
+            }
+            catch(Exception ex)
+            {
+                throw new ApplicationException("error throw while user number is find from database",ex);
+            }
+        }
+        
     }
 }
