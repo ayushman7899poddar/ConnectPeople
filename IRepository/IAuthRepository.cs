@@ -12,5 +12,7 @@ namespace ConnectPeople.IRepository
         Task<User?> GetUserByEmailAsync(string email);
         Task UpdateUserAsync(User user);
         Task<User?> GetUserByRefreshTokenAsync(string refreshToken);
+        Task<bool> FindUserEmailAsync(string email);
+        Task<bool> FindUserNumber(string number);
     }
 }

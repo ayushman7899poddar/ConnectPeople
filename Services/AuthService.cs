@@ -23,6 +23,20 @@ namespace ConnectPeople.Services
         {
             try
             {
+                var EmailExist = await _authRepo.FindUserEmailAsync(dto.Email);
+
+                if(EmailExist)
+                {
+                    throw new Exception("User email is already exist");
+                }
+
+                var numberExist = await _authRepo.FindUserNumber(dto.Phone);
+
+                if(numberExist)
+                {
+                    throw new Exception("user number is already exist");
+                }
+
                 var registerData = new User
                 {
                     Name = dto.Name,
